@@ -20,9 +20,11 @@ export function ErrorMessage({ error }: { error: ApiError }) {
 
 const styles = {
   container: {
-    background: "#ffe6e6",
+    background: "#7f1d1d",
+    color: "#fee2e2",
     padding: "12px",
-    borderRadius: "8px",
+    borderRadius: "10px",
     marginBottom: "20px",
+    border: "1px solid #991b1b",
   },
 };

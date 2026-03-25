@@ -3,9 +3,10 @@ import { useState } from "react";
 
 type Props = {
   characters: Character[];
+  onSelect: (character: Character) => void;
 };
 
-export function CharactersGrid({ characters }: Props) {
+export function CharactersGrid({ characters, onSelect }: Props) {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
@@ -18,11 +19,12 @@ export function CharactersGrid({ characters }: Props) {
             transform: hovered === char.id ? "translateY(-4px)" : "none",
             boxShadow:
               hovered === char.id
-                ? "0 15px 35px rgba(0,0,0,0.12)"
-                : styles.card.boxShadow,
+                ? "0 20px 40px rgba(0,0,0,0.6)"
+                : "0 10px 25px rgba(0,0,0,0.4)",
           }}
           onMouseEnter={() => setHovered(char.id)}
           onMouseLeave={() => setHovered(null)}
+          onClick={() => onSelect(char)}
         >
           <div style={styles.imageWrapper}>
             <img src={char.image} alt={char.name} style={styles.image} />
@@ -85,9 +87,11 @@ const styles = {
   card: {
     borderRadius: "16px",
     overflow: "hidden",
-    background: "#fff",
-    boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
-    transition: "transform 0.2s ease, box-shadow 0.2s ease",
+    background: "#020617",
+    border: "1px solid #1f2937",
+    boxShadow: "0 10px 25px rgba(0,0,0,0.4)",
+    transition: "all 0.2s ease",
+    cursor: "pointer",
   },
 
   imageWrapper: {
@@ -115,25 +119,28 @@ const styles = {
     padding: "16px",
     display: "flex",
     flexDirection: "column" as const,
-    gap: "8px",
+    gap: "10px",
   },
 
   name: {
     margin: 0,
     fontSize: "18px",
     fontWeight: 600,
+    color: "#f9fafb",
   },
 
   meta: {
     margin: 0,
-    color: "#6b7280",
+    color: "#9ca3af",
     fontSize: "14px",
   },
 
   info: {
     display: "flex",
     justifyContent: "space-between",
+    alignItems: "flex-start",
+    gap: "8px",
     fontSize: "14px",
-    color: "#374151",
+    color: "#cbd5f5",
   },
 };
