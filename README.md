@@ -28,7 +28,7 @@ A simple, clean, and modern React + TypeScript frontend built with Vite that all
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/heldercostaa/rick-and-morty-app.git
 cd rick-and-morty-app
 ```
 
